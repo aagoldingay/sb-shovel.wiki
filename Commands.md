@@ -1,5 +1,3 @@
-# Commands
-
 List of commands supported by sb-shovel:
 
 0. Help
