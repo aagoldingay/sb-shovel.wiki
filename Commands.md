@@ -13,6 +13,8 @@ Use this command to perform a local file dump of your chosen message queue.
 
 ### Output
 
+#### File path
+
 Any queue content will output to a directory created by the process with the naming convention: `sb-shovel-output/sb_output_*.txt`. This is not currently configurable.
 
 > Note: local files with the same naming pattern will be overwritten.
