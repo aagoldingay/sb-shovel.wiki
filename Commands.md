@@ -11,9 +11,13 @@ When running `sb-shovel` or `sb-shovel -help`, the full usage is displayed in co
 ## Dump
 Use this command to perform a local file dump of your chosen message queue. 
 
+### Output
+
 Any queue content will output to a directory created by the process with the naming convention: `sb-shovel-output/sb_output_*.txt`. This is not currently configurable.
 
 > Note: local files with the same naming pattern will be overwritten.
+
+#### Number of messages per file
 
 The default lines per file is set to 50. When dealing with large message contents or large queues, it may work in your favour to change this setting as follows: 
 
