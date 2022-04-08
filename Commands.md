@@ -28,6 +28,9 @@ sb-shovel -cmd dump -conn "<connection_string>" -q queuename -dlq -out-lines 250
 ```
 
 ### Templating
+
+> This is currently unavailable as of v0.2 - it is planned to reintroduce in a future release.
+
 The dump command supports templating the output of each message by utilising Go's built in [templating package](https://pkg.go.dev/text/template)
 
 To change the format, refer to the [azure-service-bus-go Message struct](https://pkg.go.dev/github.com/Azure/azure-service-bus-go#Message) - only the attribute name, prefixed by a `.` is required as shown below:
