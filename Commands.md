@@ -1,14 +1,15 @@
 List of commands supported by sb-shovel:
 
 0. [Help](#Help)
-0. [Dump](#Dump)
-0. [Empty](#Empty)
+0. [Pull](#Pull)
+0. [Delete](#Delete)
+0. [Requeue](#Requeue)
 0. [Send](#Send)
 
 ## Help
 When running `sb-shovel` or `sb-shovel -help`, the full usage is displayed in console, along with some basic command strings.
 
-## Dump
+## Pull
 Use this command to perform a local file dump of your chosen message queue. 
 
 ### Output
@@ -24,7 +25,7 @@ Any queue content will output to a directory created by the process with the nam
 The default lines per file is set to 50. When dealing with large message contents or large queues, it may work in your favour to change this setting as follows: 
 
 ```
-sb-shovel -cmd dump -conn "<connection_string>" -q queuename -dlq -out-lines 250
+sb-shovel -cmd pull-conn "<connection_string>" -q queuename -dlq -out-lines 250
 ```
 
 ### Templating
@@ -38,31 +39,21 @@ To change the format, refer to the [azure-service-bus-go Message struct](https:/
 > Note: Message.Data is of type `[]byte`, and must first be converted to a string in order for command output to be usable / readable.
 
 ```
-sb-shovel -cmd dump -conn "<connection_string>" -q queuename -dlq -template '{{.SystemProprteries.SequenceNumber}} - {{.ID}} - {{.Data | printf \"%s\"}}'
+sb-shovel -cmd pull-conn "<connection_string>" -q queuename -dlq -template '{{.SystemProprteries.SequenceNumber}} - {{.ID}} - {{.Data | printf \"%s\"}}'
 ```
 
-## Empty
+## Delete
 
 This command provides the ability to delete messages from a queue, or move messages from the dead-letter queue, to the active queue.
-
-> Note: `Issue #11 emptyAll with requeue not requeuing messages`. Providing the requeue flag may not operate as expected as of v0.3.
 
 ### Operation on a single message
 
 To delete one message on a queue:
 
 ```
-sb-shovel -cmd emptyOne -conn "<connection_string>" -q queuename
-sb-shovel -cmd emptyOne -conn "<connection_string>" -q queuename -dlq
+sb-shovel -cmd delete -conn "<connection_string>" -q queuename
+sb-shovel -cmd delete -conn "<connection_string>" -q queuename -dlq
 ```
-
-To requeue one message from the dead letter queue to the active queue:
-
-```
-sb-shovel -cmd emptyOne -conn "<connection_string>" -q queuename -dlq -rq
-```
-
-This operation reads a single message from the dead letter queue, then creates a new message payload and sends it to the active queue. Once sent, it will complete the original message. In effect, this increases the active queue by 1, and decreases the dead letter queue by 1.
 
 ### Operation on an entire queue
 
@@ -79,10 +70,28 @@ To requeue all messages from the dead letter queue to the active queue:
 sb-shovel -cmd emptyAll -conn "<connection_string>" -q queuename -dlq -rq
 ```
 
+## Requeue
+
+To requeue one message from the dead letter queue to the active queue:
+
+```
+sb-shovel -cmd requeue -conn "<connection_string>" -q queuename -dlq
+```
+
+This operation reads a single message from the dead letter queue, then creates a new message payload and sends it to the active queue. Once sent, it will complete the original message. In effect, this increases the active queue by 1, and decreases the dead letter queue by 1.
+
+To requeue all of the dead letter queue to the active queue:
+
+```
+sb-shovel -cmd requeue -conn "<connection_string>" -q queuename -dlq -all
+```
+
+This will read and resend all messages on a defined queue to its active counterpart. All messages on the source queue (the dead letter queue) are completed as a result of this action.
+
 ## Send
 
 sb-shovel also provides functionality to send `application/json` messages from a file.
 
 ```
-sb-shovel -cmd sendFromFile -conn "<connection_string>" -q queuename -dir "test/messages.txt"
+sb-shovel -cmd send -conn "<connection_string>" -q queuename -dir "test/messages.txt"
 ```
