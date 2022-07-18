@@ -7,6 +7,9 @@ List of commands supported by sb-shovel:
 0. [Requeue](#Requeue)
 0. [Send](#Send)
 
+## Help
+When running `sb-shovel` or `sb-shovel -help`, the full usage is displayed in console, along with some basic command strings.
+
 ## Config
 sb-shovel is able to persist those lengthy connection strings to make command building faster, and more concise.
 
@@ -33,9 +36,6 @@ Displays all existing config key/values in console.
 Deletes a config key/value pair by key name.
 
 `sb-shovel -cmd config delete KEY_NAME`
-
-## Help
-When running `sb-shovel` or `sb-shovel -help`, the full usage is displayed in console, along with some basic command strings.
 
 ## Pull
 Use this command to perform a local file dump of your chosen message queue. 
