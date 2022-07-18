@@ -1,10 +1,38 @@
 List of commands supported by sb-shovel:
 
 0. [Help](#Help)
+0. [Config](#Config)
 0. [Pull](#Pull)
 0. [Delete](#Delete)
 0. [Requeue](#Requeue)
 0. [Send](#Send)
+
+## Config
+sb-shovel is able to persist those lengthy connection strings to make command building faster, and more concise.
+
+Access connection strings from config by prefixing your target Service Bus' key name with `cfg|`:
+
+`sb-shovel -cmd pull -conn cfg|KEY_NAME -q queueName -dlq`
+
+### Add or Update Config
+
+`sb-shovel -cmd config update KEY_NAME KEY_VALUE`
+
+If the key does not exist, it will be added. 
+
+If the key already exists, the value will be updated.
+
+### List config
+
+Displays all existing config key/values in console.
+
+`sb-shovel -cmd config list`
+
+### Delete from config
+
+Deletes a config key/value pair by key name.
+
+`sb-shovel -cmd config delete KEY_NAME`
 
 ## Help
 When running `sb-shovel` or `sb-shovel -help`, the full usage is displayed in console, along with some basic command strings.
@@ -39,7 +67,7 @@ To change the format, refer to the [azure-service-bus-go Message struct](https:/
 > Note: Message.Data is of type `[]byte`, and must first be converted to a string in order for command output to be usable / readable.
 
 ```
-sb-shovel -cmd pull -conn "<connection_string>" -q queuename -dlq -template '{{.SystemProprteries.SequenceNumber}} - {{.ID}} - {{.Data | printf \"%s\"}}'
+sb-shovel -cmd pull -conn "<connection_string>" -q queuename -dlq -template '{{.SystemProperties.SequenceNumber}} - {{.ID}} - {{.Data | printf \"%s\"}}'
 ```
 
 ## Delete
