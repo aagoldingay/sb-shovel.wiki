@@ -25,7 +25,7 @@ Any queue content will output to a directory created by the process with the nam
 The default lines per file is set to 50. When dealing with large message contents or large queues, it may work in your favour to change this setting as follows: 
 
 ```
-sb-shovel -cmd pull-conn "<connection_string>" -q queuename -dlq -out-lines 250
+sb-shovel -cmd pull -conn "<connection_string>" -q queuename -dlq -out-lines 250
 ```
 
 ### Templating
@@ -39,7 +39,7 @@ To change the format, refer to the [azure-service-bus-go Message struct](https:/
 > Note: Message.Data is of type `[]byte`, and must first be converted to a string in order for command output to be usable / readable.
 
 ```
-sb-shovel -cmd pull-conn "<connection_string>" -q queuename -dlq -template '{{.SystemProprteries.SequenceNumber}} - {{.ID}} - {{.Data | printf \"%s\"}}'
+sb-shovel -cmd pull -conn "<connection_string>" -q queuename -dlq -template '{{.SystemProprteries.SequenceNumber}} - {{.ID}} - {{.Data | printf \"%s\"}}'
 ```
 
 ## Delete
