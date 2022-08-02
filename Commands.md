@@ -41,6 +41,16 @@ Deletes a config key/value pair by key name.
 ## Pull
 Use this command to perform a local file dump of your chosen message queue. 
 
+**Required Parameters:**
+
+- `-conn`: Service Bus Connection String
+-  `-q`: Service Bus Queue Name
+
+**Optional Parameters:**
+
+- `-dlq`: When provided, will point to the queue's dead letter queue.
+- `-out-lines`: Specify how many messages to write to a single file.
+
 ### Output
 
 #### File path
@@ -75,6 +85,17 @@ sb-shovel -cmd pull -conn "<connection_string>" -q queuename -dlq -template '{{.
 
 This command provides the ability to delete messages from a queue, or move messages from the dead-letter queue, to the active queue.
 
+**Required Parameters:**
+
+- `-conn`: Service Bus Connection String
+-  `-q`: Service Bus Queue Name
+
+**Optional Parameters:**
+
+- `-dlq`: When provided, will point to the queue's dead letter queue.
+- `-all`: When provided, will result in all messages on a queue being deleted.
+- `-delay`: When provided, will implement a short sleep between message batches. This is more suitable for extremely large volumes, on high-traffic queues.
+
 ### Operation on a single message
 
 To delete one message on a queue:
@@ -93,13 +114,19 @@ sb-shovel -cmd emptyAll -conn "<connection_string>" -q queuename
 sb-shovel -cmd emptyAll -conn "<connection_string>" -q queuename -dlq
 ```
 
-To requeue all messages from the dead letter queue to the active queue:
-
-```
-sb-shovel -cmd emptyAll -conn "<connection_string>" -q queuename -dlq -rq
-```
-
 ## Requeue
+
+Requeue reads from the source queue, and sends to the target queue. Presently, only transfers from a queue's dead-letter queue to the active queue is supported.
+
+**Required Parameters:**
+
+- `-conn`: Service Bus Connection String
+-  `-q`: Service Bus Queue Name
+
+**Optional Parameters:**
+
+- `-dlq`: When provided, will point to the queue's dead letter queue.
+- `-all`: When provided, will result in all messages on a queue being deleted.
 
 To requeue one message from the dead letter queue to the active queue:
 
@@ -121,6 +148,16 @@ This will read and resend all messages on a defined queue to its active counterp
 
 sb-shovel also provides functionality to send `application/json` messages from a file.
 
+**Required Parameters:**
+
+- `-conn`: Service Bus Connection String
+-  `-q`: Service Bus Queue Name
+- `-dir`: Relative or absolute path of the file containing JSON messages to send
+
+**Optional Parameters:**
+
+- `-dlq`: When provided, will point to the queue's dead letter queue.
+
 ```
 sb-shovel -cmd send -conn "<connection_string>" -q queuename -dir "test/messages.txt"
 ```
@@ -130,6 +167,17 @@ sb-shovel -cmd send -conn "<connection_string>" -q queuename -dir "test/messages
 The tidy command is designed to filter messages on a queue by matching each payload against a provided regex pattern.
 
 It's intended use case is to delete only messages containing a known, bad pattern (e.g. templated test data). Doing so enables the user to narrow down messages which require further action. e.g. to pull and triage, or to requeue.
+
+**Required Parameters:**
+
+- `-conn`: Service Bus Connection String
+-  `-q`: Service Bus Queue Name
+- `-pattern`: Regex pattern to match against messages
+
+**Optional Parameters:**
+
+- `-dlq`: When provided, will point to the queue's dead letter queue.
+- `-x`: When provided, the destructive action is performed.
 
 To run and test your regex pattern:
 
