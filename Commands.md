@@ -129,7 +129,7 @@ sb-shovel -cmd send -conn "<connection_string>" -q queuename -dir "test/messages
 
 The tidy command is designed to filter messages on a queue by matching each payload against a provided regex pattern.
 
-It's intended use case is where to delete only messages containing a known, bad pattern (e.g. templated test data). Doing so enables the user to narrow down messages which require further action. e.g. to pull and triage, or to requeue.
+It's intended use case is to delete only messages containing a known, bad pattern (e.g. templated test data). Doing so enables the user to narrow down messages which require further action. e.g. to pull and triage, or to requeue.
 
 To run and test your regex pattern:
 
