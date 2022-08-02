@@ -6,6 +6,7 @@ List of commands supported by sb-shovel:
 0. [Delete](#Delete)
 0. [Requeue](#Requeue)
 0. [Send](#Send)
+0. [Tidy](#Tidy)
 
 ## Help
 When running `sb-shovel` or `sb-shovel -help`, the full usage is displayed in console, along with some basic command strings.
@@ -123,3 +124,21 @@ sb-shovel also provides functionality to send `application/json` messages from a
 ```
 sb-shovel -cmd send -conn "<connection_string>" -q queuename -dir "test/messages.txt"
 ```
+
+## Tidy
+
+The tidy command is designed to filter messages on a queue by matching each payload against a provided regex pattern.
+
+It's intended use case is where to delete only messages containing a known, bad pattern (e.g. templated test data). Doing so enables the user to narrow down messages which require further action. e.g. to pull and triage, or to requeue.
+
+To run and test your regex pattern:
+
+`sb-shovel -cmd tidy -conn "<connection_string>" -q queuename -pattern "ab+c"`
+
+Running as above will peek messages on the specified queue, and match against the pattern. No messages are deleted. This is referred to as a "dry run".
+
+The above command provides a log notifying the user of its read-only functionality. To run the command and delete the messages, do the following:
+
+`sb-shovel -cmd tidy -conn "<connection_string>" -q queuename -pattern "ab+c" -x`
+
+The only way to trigger a delete on a matched regex pattern is to provide the `-x` flag, as shown above.
